@@ -215,8 +215,6 @@ function About() {
 }
 
 function BookingBanner() {
-
-function BookingBanner() {
   return (
     <section id="reserve" className="bg-card relative overflow-hidden">
       <div className="grid lg:grid-cols-2">
