@@ -39,19 +39,11 @@ const IMG_BG =
 
 const NAV = [
   { href: "#about", label: "About" },
-  { href: "#expertise", label: "Expertise" },
   { href: "#diagnostics", label: "Diagnostics" },
-  { href: "#why-choose-us", label: "Heart Care" },
   { href: "#media", label: "Media" },
   { href: "#contact", label: "Contact" },
 ];
 
-const SPECIALIZATIONS = [
-  { icon: "cardiology", title: "Percutaneous Mitra Clip Implantation" },
-  { icon: "favorite", title: "Abdominal Aortic Aneurysm (AAA)" },
-  { icon: "ecg_heart", title: "Coronary Angiography, Angioplasty & Stenting" },
-  { icon: "monitor_heart", title: "Balloon Mitral Valvuloplasty (BMV)" },
-];
 
 const DIAGNOSTICS = [
   {
