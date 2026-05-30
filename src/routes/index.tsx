@@ -82,9 +82,8 @@ function Landing() {
       <Nav />
       <Hero />
       <About />
-      <Expertise />
-      <WhyChooseUs />
       <BookingBanner />
+      <MediaPress />
       <MediaPress />
       <Diagnostics />
       <Contact />
@@ -223,99 +222,6 @@ function About() {
   );
 }
 
-function Expertise() {
-  return (
-    <section id="expertise" className="py-24 bg-background text-center">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-        <span className="text-primary font-semibold block mb-2">Our Expertise</span>
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12">
-          Specialization and Expertise
-        </h2>
-        <div className="flex items-center gap-4">
-          <button className="hidden md:block text-primary" aria-label="Previous">
-            <Icon name="chevron_left" className="text-3xl" />
-          </button>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 w-full">
-            {SPECIALIZATIONS.map((s, i) => (
-              <div
-                key={s.title}
-                className={`flex flex-col items-center p-8 rounded-xl transition-all hover:shadow-lg ${
-                  i === 2 ? "bg-accent" : "bg-muted"
-                }`}
-              >
-                <Icon name={s.icon} className="!text-6xl text-primary mb-4" />
-                <h3 className="font-display text-lg font-semibold text-foreground text-center leading-snug">
-                  {s.title}
-                </h3>
-              </div>
-            ))}
-          </div>
-          <button className="hidden md:block text-primary" aria-label="Next">
-            <Icon name="chevron_right" className="text-3xl" />
-          </button>
-        </div>
-        <div className="flex justify-center gap-2 mt-10 mb-10">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div
-              key={i}
-              className={`w-3 h-3 rounded-full ${i === 3 ? "bg-primary" : "bg-border"}`}
-            />
-          ))}
-        </div>
-        <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-12 px-8">
-          <a href="#contact">Enquire Now</a>
-        </Button>
-      </div>
-    </section>
-  );
-}
-
-function WhyChooseUs() {
-  return (
-    <section id="why-choose-us" className="py-24 bg-background">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 text-center mb-16">
-        <span className="text-primary font-semibold block mb-2">Why Choose Us</span>
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
-          We Make Treatments Easy!
-        </h2>
-      </div>
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-8 items-stretch">
-        <div className="relative min-h-[500px] rounded-xl overflow-hidden shadow-xl">
-          <img src={IMG_DOCTOR} alt="Dr. Rajat Gupta" className="absolute inset-0 w-full h-full object-cover" />
-        </div>
-        <div className="bg-muted p-10 lg:p-14 flex flex-col justify-center rounded-xl">
-          <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
-            Meet Dr. Rajat Gupta
-          </h3>
-          <p className="text-base text-muted-foreground mb-8 leading-relaxed">
-            Dr. Rajat Gupta is a globally recognized Interventional Cardiologist, renowned for his
-            pioneering work in advanced cardiac procedures and his unwavering commitment to patient
-            care excellence.
-          </p>
-          <ul className="space-y-4 mb-10">
-            {[
-              { icon: "verified", text: "Awarded Padma Shri by the President of India" },
-              { icon: "star", text: "Pioneer in TAVI and complex cardiac interventions" },
-              { icon: "history_edu", text: "Over 20 years of clinical and surgical experience" },
-            ].map((item) => (
-              <li key={item.text} className="flex items-start gap-3">
-                <Icon name={item.icon} className="text-primary" />
-                <span className="text-foreground">{item.text}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-4">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg">
-              <a href="#contact">Book an Appointment</a>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-sm h-14 px-8 border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <a href="#about">Know More</a>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 function BookingBanner() {
