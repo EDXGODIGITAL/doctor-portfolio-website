@@ -28,10 +28,12 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-const IMG_DOCTOR =
-  "https://lh3.googleusercontent.com/aida/ADBb0ugyJ_3olDHSFd1110YhLokaX3yYg2FYj_ma5B8F29cC7KdXeA-8uKc7vvPdhVeB1bPbyN-PPPBG601eUAJdlU4ScJ1F0YqIo1ndP1H0Q-C6xfgjhDwxfoULRPbUZXIVNqhrW5BgQW62HGJV3vovADKsJWIlztjIjUpC9jgc8RHHe4FBBocxqb2TugXIKBo9ELtosytkkB1pZ4rF4IkuGwRiJ-JCGIbiCoDX-bZ_ZYWoHMMfFvgT4r6BAA";
-const IMG_CLINIC =
-  "https://lh3.googleusercontent.com/aida/ADBb0ujOdq-P30Uk4Axht4j2aBhWCkTf-tJtOvXeoeuwtxwH-21Dq0zf8kKzrRdQ7Ut0X2KifPVFHNhqL95yg0lr8nN_qPPKOFhX57lxjDv1wBHoeeGTDT7GYuory_PRljldi9GAUFkFGNZvsJBhkP88hP9eNZGZ2E7tv1VJWHg8GaMqVrmAamLR5aEb7JnaTUuCfTGPtYRXtLgyyrZL4-ejWzd34nemR3mvMExct63RbGQ8MIceUSqX0loqQg";
+const IMG_DOCTOR = "/images/4af06a56-1587-4fd6-a5a6-585ebff6992b.jpg";
+const IMG_CLINIC = "/images/c1354e5f-c9f5-4962-9df9-300ce1aa12c9.jpg";
+const IMG_PRESS_1 = "/images/cac290b0-57cd-421f-896a-7eafb7b38a12.jpg";
+const IMG_PRESS_2 = "/images/f08021a7-8544-4ab9-8793-4ea9c325c0c4.jpg";
+const IMG_CLINIC_2 = "/images/c13a0eeb-1708-45c8-93f0-103d0baf73bd.jpg";
+const IMG_PRESS_3 = "/images/ba4cd9f5-83f3-4abe-ad61-234df4abcfc1.jpg";
 const IMG_BG =
   "https://lh3.googleusercontent.com/aida/ADBb0uhO7-VnP3zE2wf4MpAEeQyeYN_mCXr8w4lj5kYQd4nm0vZqVGYJBKXTxuMeSO-qixNFaltLlS71U59Y3PZxdpywwQFRKNw_8MMoqL4zkEs4IE3DXUDQmGSWGLG4MpaTXeugjQbXLiuyTeiKHuirWt9BG5uMur1BzhVPvjoyV_2de_8mj45R11BaxCEA1oyOKWNTyvI9htCR02jjQ5k2-NfCLOfY1GgXjkrmr8mlWCiuQFNlrRbiqPP1";
 
@@ -143,7 +145,7 @@ function Hero() {
           </p>
           <div className="grid grid-cols-2 gap-4 pt-2">
             {[
-              { icon: "verified", label: "15+ Years Clinical Experience" },
+              { icon: "verified", label: "10+ Years Clinical Experience" },
               { icon: "medical_services", label: "Advanced Diagnostics" },
               { icon: "favorite", label: "Patient-Centric Treatment" },
               { icon: "health_and_safety", label: "Affordable Healthcare" },
@@ -338,7 +340,7 @@ function BookingBanner() {
         </div>
         <div className="relative min-h-[400px] lg:min-h-full p-8 flex items-center justify-center">
           <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
-            <img src={IMG_CLINIC} alt="Clinic interior" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={IMG_CLINIC_2} alt="Clinic interior" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
       </div>
@@ -355,10 +357,13 @@ function MediaPress() {
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
           <div className="rounded-xl overflow-hidden shadow-lg">
-            <img src={IMG_CLINIC} alt="Event coverage" className="w-full h-72 object-cover" />
+            <img src={IMG_PRESS_1} alt="Event coverage" className="w-full h-72 object-cover" />
           </div>
           <div className="rounded-xl overflow-hidden shadow-lg">
-            <img src={IMG_DOCTOR} alt="Recognition" className="w-full h-72 object-cover" />
+            <img src={IMG_PRESS_2} alt="Recognition" className="w-full h-72 object-cover" />
+          </div>
+          <div className="rounded-xl overflow-hidden shadow-lg md:col-span-2">
+            <img src={IMG_PRESS_3} alt="Patient Care" className="w-full h-96 object-cover" />
           </div>
         </div>
       </div>
