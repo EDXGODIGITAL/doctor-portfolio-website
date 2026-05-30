@@ -214,7 +214,7 @@ function About() {
   );
 }
 
-}
+function BookingBanner() {
 
 function BookingBanner() {
   return (
