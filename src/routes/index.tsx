@@ -243,17 +243,17 @@ function MediaPress() {
   return (
     <section id="media" className="py-24 bg-muted">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 text-center">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12">
+        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12 reveal">
           Media &amp; Press
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          <div className="rounded-xl overflow-hidden shadow-lg hover-zoom hover-lift reveal">
             <img src={IMG_PRESS_1} alt="Event coverage" className="w-full h-72 object-cover" />
           </div>
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          <div className="rounded-xl overflow-hidden shadow-lg hover-zoom hover-lift reveal">
             <img src={IMG_PRESS_2} alt="Recognition" className="w-full h-72 object-cover" />
           </div>
-          <div className="rounded-xl overflow-hidden shadow-lg md:col-span-2">
+          <div className="rounded-xl overflow-hidden shadow-lg md:col-span-2 hover-zoom hover-lift reveal">
             <img src={IMG_PRESS_3} alt="Patient Care" className="w-full h-96 object-cover" />
           </div>
         </div>
