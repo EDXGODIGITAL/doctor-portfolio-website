@@ -143,10 +143,10 @@ function Hero() {
             ))}
           </div>
           <div className="flex flex-wrap gap-4 pt-4">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg">
-              <a href="#contact">Book Consultation</a>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg btn-shine">
+              <Link to="/consultation">Book Consultation</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-sm h-14 px-8 glass-panel">
+            <Button asChild variant="outline" size="lg" className="rounded-sm h-14 px-8 glass-panel hover-lift">
               <a href="tel:+919958872855" className="flex items-center gap-2">
                 <Icon name="call" />
                 <span>Call Now</span>
