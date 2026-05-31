@@ -327,8 +327,8 @@ function Footer() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-sm font-semibold text-foreground">Schedule an Appointment</span>
-            <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm">
-              <a href="#contact">Schedule Now</a>
+            <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm btn-shine">
+              <Link to="/consultation">Schedule Now</Link>
             </Button>
           </div>
         </div>
