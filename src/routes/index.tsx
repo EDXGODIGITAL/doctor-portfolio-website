@@ -1,11 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { toast } from "sonner";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import { useReveal } from "@/hooks/use-reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,9 +35,9 @@ const IMG_BG =
 
 const NAV = [
   { href: "#about", label: "About" },
+  { href: "#reserve", label: "Appointment" },
   { href: "#diagnostics", label: "Diagnostics" },
   { href: "#media", label: "Media" },
-  { href: "#contact", label: "Contact" },
 ];
 
 
@@ -68,17 +64,16 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
 }
 
 function Landing() {
+  useReveal();
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden animate-page-in">
       <Toaster richColors position="top-center" />
       <Nav />
       <Hero />
       <About />
       <BookingBanner />
       <MediaPress />
-      <MediaPress />
       <Diagnostics />
-      <Contact />
       <Footer />
     </div>
   );
@@ -102,8 +97,8 @@ function Nav() {
             </a>
           ))}
         </div>
-        <Button asChild className="hidden md:inline-flex bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm px-6 h-11">
-          <a href="#contact">Book Appointment</a>
+        <Button asChild className="hidden md:inline-flex bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm px-6 h-11 btn-shine">
+          <Link to="/consultation">Book Appointment</Link>
         </Button>
       </div>
     </nav>
@@ -148,10 +143,10 @@ function Hero() {
             ))}
           </div>
           <div className="flex flex-wrap gap-4 pt-4">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg">
-              <a href="#contact">Book Consultation</a>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg btn-shine">
+              <Link to="/consultation">Book Consultation</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-sm h-14 px-8 glass-panel">
+            <Button asChild variant="outline" size="lg" className="rounded-sm h-14 px-8 glass-panel hover-lift">
               <a href="tel:+919958872855" className="flex items-center gap-2">
                 <Icon name="call" />
                 <span>Call Now</span>
@@ -190,14 +185,8 @@ function About() {
   return (
     <section id="about" className="py-24 md:py-32 bg-muted">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-center">
-        <div className="relative group">
-          <div className="absolute -inset-4 bg-card rounded-xl -rotate-2 transition-transform group-hover:rotate-0 duration-500" />
-          <div className="relative rounded-xl overflow-hidden shadow-2xl">
-            <img src={IMG_CLINIC} alt="Dr. Rajat Gupta clinic" className="w-full h-auto object-cover" />
-          </div>
-        </div>
-        <div>
-          <span className="text-primary font-semibold mb-2 block">About Us</span>
+        <div className="reveal-left order-1">
+          <span className="text-primary font-semibold mb-2 block uppercase tracking-wider text-sm">About Us</span>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
             Interventional Cardiologist Committed to Your Heart Health
           </h2>
@@ -205,9 +194,15 @@ function About() {
             With advanced technology and expert care, we ensure the best heart treatments for a
             healthier life. Your heart's well-being is our priority.
           </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg">
-            <a href="#about">Read More</a>
+          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg btn-shine">
+            <Link to="/consultation">Read More</Link>
           </Button>
+        </div>
+        <div className="relative group reveal-right order-2">
+          <div className="absolute -inset-4 bg-card rounded-xl -rotate-2 transition-transform group-hover:rotate-0 duration-500" />
+          <div className="relative rounded-xl overflow-hidden shadow-2xl hover-zoom">
+            <img src={IMG_CLINIC} alt="Dr. Rajat Gupta clinic" className="w-full h-auto object-cover" />
+          </div>
         </div>
       </div>
     </section>
@@ -218,7 +213,7 @@ function BookingBanner() {
   return (
     <section id="reserve" className="bg-card relative overflow-hidden">
       <div className="grid lg:grid-cols-2">
-        <div className="p-12 lg:p-20 flex flex-col justify-center relative">
+        <div className="p-12 lg:p-20 flex flex-col justify-center relative reveal-left">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
           <h2 className="font-display text-3xl md:text-5xl font-bold mb-6 leading-tight relative">
             Book an Appointment &amp; Prioritize Your Heart Health!
@@ -230,12 +225,12 @@ function BookingBanner() {
             Simply book your appointment, visit at the scheduled time, and receive top-quality
             cardiac care with priority access.
           </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-10 w-max shadow-lg relative">
-            <a href="#contact">Reserve My Slot!</a>
+          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-10 w-max shadow-lg relative btn-shine">
+            <Link to="/consultation">Reserve My Slot!</Link>
           </Button>
         </div>
-        <div className="relative min-h-[400px] lg:min-h-full p-8 flex items-center justify-center">
-          <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
+        <div className="relative min-h-[400px] lg:min-h-full p-8 flex items-center justify-center reveal-right">
+          <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl hover-zoom">
             <img src={IMG_CLINIC_2} alt="Clinic interior" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
@@ -248,17 +243,17 @@ function MediaPress() {
   return (
     <section id="media" className="py-24 bg-muted">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 text-center">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12">
+        <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-12 reveal">
           Media &amp; Press
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          <div className="rounded-xl overflow-hidden shadow-lg hover-zoom hover-lift reveal">
             <img src={IMG_PRESS_1} alt="Event coverage" className="w-full h-72 object-cover" />
           </div>
-          <div className="rounded-xl overflow-hidden shadow-lg">
+          <div className="rounded-xl overflow-hidden shadow-lg hover-zoom hover-lift reveal">
             <img src={IMG_PRESS_2} alt="Recognition" className="w-full h-72 object-cover" />
           </div>
-          <div className="rounded-xl overflow-hidden shadow-lg md:col-span-2">
+          <div className="rounded-xl overflow-hidden shadow-lg md:col-span-2 hover-zoom hover-lift reveal">
             <img src={IMG_PRESS_3} alt="Patient Care" className="w-full h-96 object-cover" />
           </div>
         </div>
@@ -275,7 +270,7 @@ function Diagnostics() {
         style={{ backgroundImage: `url(${IMG_BG})` }}
       />
       <div className="relative max-w-[1200px] mx-auto px-6 lg:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 reveal">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-6">
             State-of-the-Art Diagnostics
           </h2>
@@ -285,98 +280,19 @@ function Diagnostics() {
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
-          {DIAGNOSTICS.map((d) => (
+          {DIAGNOSTICS.map((d, i) => (
             <div
               key={d.title}
-              className="glass-panel p-8 rounded-xl border-t-2 border-t-transparent hover:border-t-primary hover:shadow-xl transition-all duration-500 group"
+              style={{ animationDelay: `${i * 120}ms` }}
+              className="glass-panel p-8 rounded-xl border-t-2 border-t-transparent hover:border-t-primary hover:shadow-xl transition-all duration-500 group hover-lift reveal-scale"
             >
-              <Icon name={d.icon} className="!text-5xl text-primary mb-6 block" />
+              <Icon name={d.icon} className="!text-5xl text-primary mb-6 block transition-transform duration-500 group-hover:scale-110" />
               <h3 className="font-display text-xl font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
                 {d.title}
               </h3>
               <p className="text-muted-foreground leading-relaxed">{d.desc}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [submitting, setSubmitting] = useState(false);
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitting(true);
-    setTimeout(() => {
-      toast.success("Consultation request received. We'll contact you shortly.");
-      (e.target as HTMLFormElement).reset();
-      setSubmitting(false);
-    }, 600);
-  }
-
-  return (
-    <section id="contact" className="py-24 md:py-32 bg-background relative">
-      <div className="max-w-4xl mx-auto px-6 lg:px-10 relative">
-        <div className="glass-panel p-8 md:p-12 rounded-2xl shadow-2xl border border-border">
-          <div className="text-center mb-10">
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-4">
-              Request a Consultation
-            </h2>
-            <p className="text-muted-foreground">
-              Prioritize your heart health. Schedule an appointment with Dr. Gupta today.
-            </p>
-          </div>
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
-                <Input id="name" name="name" placeholder="John Doe" required />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="date">Preferred Date</Label>
-              <Input id="date" name="date" type="date" required />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="reason">Reason for Visit (Optional)</Label>
-              <Textarea
-                id="reason"
-                name="reason"
-                rows={3}
-                placeholder="Briefly describe your symptoms or reason for visit..."
-              />
-            </div>
-            <div className="pt-4 flex flex-col sm:flex-row gap-4">
-              <Button
-                type="submit"
-                disabled={submitting}
-                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 shadow-lg"
-              >
-                {submitting ? "Sending..." : "Schedule Consultation"}
-              </Button>
-              <Button
-                asChild
-                type="button"
-                className="flex-1 rounded-sm h-14 shadow-lg bg-[#25D366] hover:bg-[#128C7E] text-white"
-              >
-                <a
-                  href="https://wa.me/919958872855"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-2"
-                >
-                  <Icon name="chat" />
-                  <span>WhatsApp Us</span>
-                </a>
-              </Button>
-            </div>
-          </form>
         </div>
       </div>
     </section>
@@ -411,8 +327,8 @@ function Footer() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-sm font-semibold text-foreground">Schedule an Appointment</span>
-            <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm">
-              <a href="#contact">Schedule Now</a>
+            <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm btn-shine">
+              <Link to="/consultation">Schedule Now</Link>
             </Button>
           </div>
         </div>
