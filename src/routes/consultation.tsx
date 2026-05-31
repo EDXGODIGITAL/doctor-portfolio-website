@@ -68,7 +68,7 @@ function ConsultationPage() {
 
       <section className="py-16 md:py-24 relative">
         <div className="max-w-4xl mx-auto px-6 lg:px-10">
-          <div className="glass-panel p-8 md:p-12 rounded-2xl shadow-2xl border border-border reveal-scale">
+          <div className="glass-panel p-8 md:p-12 rounded-2xl shadow-2xl border border-border">
             <div className="text-center mb-10">
               <span className="text-primary font-semibold mb-3 block uppercase tracking-wider text-sm">
                 Appointment

@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 const IMG_DOCTOR = "/images/4af06a56-1587-4fd6-a5a6-585ebff6992b.jpg";
-const IMG_CLINIC = "/images/c1354e5f-c9f5-4962-9df9-300ce1aa12c9.jpg";
+const IMG_CLINIC = "/images/cac290b0-57cd-421f-896a-7eafb7b38a12.jpg";
 const IMG_PRESS_1 = "/images/cac290b0-57cd-421f-896a-7eafb7b38a12.jpg";
 const IMG_PRESS_2 = "/images/f08021a7-8544-4ab9-8793-4ea9c325c0c4.jpg";
 const IMG_CLINIC_2 = "/images/c13a0eeb-1708-45c8-93f0-103d0baf73bd.jpg";
@@ -71,9 +71,9 @@ function Landing() {
       <Nav />
       <Hero />
       <About />
-      <BookingBanner />
       <MediaPress />
       <Diagnostics />
+      <BookingBanner />
       <Footer />
     </div>
   );
@@ -284,7 +284,7 @@ function Diagnostics() {
             <div
               key={d.title}
               style={{ animationDelay: `${i * 120}ms` }}
-              className="glass-panel p-8 rounded-xl border-t-2 border-t-transparent hover:border-t-primary hover:shadow-xl transition-all duration-500 group hover-lift reveal-scale"
+              className="glass-panel p-8 rounded-xl border-t-2 border-t-transparent hover:border-t-primary hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 reveal-scale"
             >
               <Icon name={d.icon} className="!text-5xl text-primary mb-6 block transition-transform duration-500 group-hover:scale-110" />
               <h3 className="font-display text-xl font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
@@ -320,8 +320,8 @@ function Footer() {
                 <Icon name="location_on" className="text-primary" />
               </div>
               <div className="text-sm font-semibold text-foreground">
-                <div>Medanta- The Medicity</div>
-                <div>Gurugram, Haryana</div>
+                <div>Kesar Heart & Child Centre</div>
+                <div>Jaipur, Rajasthan</div>
               </div>
             </div>
           </div>
