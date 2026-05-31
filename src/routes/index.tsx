@@ -185,14 +185,8 @@ function About() {
   return (
     <section id="about" className="py-24 md:py-32 bg-muted">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-center">
-        <div className="relative group">
-          <div className="absolute -inset-4 bg-card rounded-xl -rotate-2 transition-transform group-hover:rotate-0 duration-500" />
-          <div className="relative rounded-xl overflow-hidden shadow-2xl">
-            <img src={IMG_CLINIC} alt="Dr. Rajat Gupta clinic" className="w-full h-auto object-cover" />
-          </div>
-        </div>
-        <div>
-          <span className="text-primary font-semibold mb-2 block">About Us</span>
+        <div className="reveal-left order-1">
+          <span className="text-primary font-semibold mb-2 block uppercase tracking-wider text-sm">About Us</span>
           <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
             Interventional Cardiologist Committed to Your Heart Health
           </h2>
@@ -200,9 +194,15 @@ function About() {
             With advanced technology and expert care, we ensure the best heart treatments for a
             healthier life. Your heart's well-being is our priority.
           </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg">
-            <a href="#about">Read More</a>
+          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-8 shadow-lg btn-shine">
+            <Link to="/consultation">Read More</Link>
           </Button>
+        </div>
+        <div className="relative group reveal-right order-2">
+          <div className="absolute -inset-4 bg-card rounded-xl -rotate-2 transition-transform group-hover:rotate-0 duration-500" />
+          <div className="relative rounded-xl overflow-hidden shadow-2xl hover-zoom">
+            <img src={IMG_CLINIC} alt="Dr. Rajat Gupta clinic" className="w-full h-auto object-cover" />
+          </div>
         </div>
       </div>
     </section>
