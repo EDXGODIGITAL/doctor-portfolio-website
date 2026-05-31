@@ -35,9 +35,9 @@ const IMG_BG =
 
 const NAV = [
   { href: "#about", label: "About" },
+  { href: "#reserve", label: "Appointment" },
   { href: "#diagnostics", label: "Diagnostics" },
   { href: "#media", label: "Media" },
-  { href: "#contact", label: "Contact" },
 ];
 
 
