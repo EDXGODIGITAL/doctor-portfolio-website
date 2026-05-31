@@ -64,17 +64,16 @@ function Icon({ name, className = "" }: { name: string; className?: string }) {
 }
 
 function Landing() {
+  useReveal();
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden animate-page-in">
       <Toaster richColors position="top-center" />
       <Nav />
       <Hero />
       <About />
       <BookingBanner />
       <MediaPress />
-      <MediaPress />
       <Diagnostics />
-      <Contact />
       <Footer />
     </div>
   );
