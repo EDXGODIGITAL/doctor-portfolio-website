@@ -213,7 +213,7 @@ function BookingBanner() {
   return (
     <section id="reserve" className="bg-card relative overflow-hidden">
       <div className="grid lg:grid-cols-2">
-        <div className="p-12 lg:p-20 flex flex-col justify-center relative">
+        <div className="p-12 lg:p-20 flex flex-col justify-center relative reveal-left">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
           <h2 className="font-display text-3xl md:text-5xl font-bold mb-6 leading-tight relative">
             Book an Appointment &amp; Prioritize Your Heart Health!
@@ -225,12 +225,12 @@ function BookingBanner() {
             Simply book your appointment, visit at the scheduled time, and receive top-quality
             cardiac care with priority access.
           </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-10 w-max shadow-lg relative">
-            <a href="#contact">Reserve My Slot!</a>
+          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm h-14 px-10 w-max shadow-lg relative btn-shine">
+            <Link to="/consultation">Reserve My Slot!</Link>
           </Button>
         </div>
-        <div className="relative min-h-[400px] lg:min-h-full p-8 flex items-center justify-center">
-          <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
+        <div className="relative min-h-[400px] lg:min-h-full p-8 flex items-center justify-center reveal-right">
+          <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl hover-zoom">
             <img src={IMG_CLINIC_2} alt="Clinic interior" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
