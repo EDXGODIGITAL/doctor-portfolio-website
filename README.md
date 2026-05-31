@@ -37,7 +37,7 @@ Make sure you have Node.js and npm (or bun/yarn/pnpm) installed on your system.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/aspirantpunit28-stack/nice-design-forge.git
+   git clone https://github.com/edxgodigital/doctor-portfolio-website.git
    ```
 
 2. Navigate into the project directory:
