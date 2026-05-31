@@ -97,8 +97,8 @@ function Nav() {
             </a>
           ))}
         </div>
-        <Button asChild className="hidden md:inline-flex bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm px-6 h-11">
-          <a href="#contact">Book Appointment</a>
+        <Button asChild className="hidden md:inline-flex bg-primary hover:bg-primary/90 text-primary-foreground rounded-sm px-6 h-11 btn-shine">
+          <Link to="/consultation">Book Appointment</Link>
         </Button>
       </div>
     </nav>
