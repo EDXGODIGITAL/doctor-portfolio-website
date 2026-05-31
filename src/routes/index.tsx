@@ -270,7 +270,7 @@ function Diagnostics() {
         style={{ backgroundImage: `url(${IMG_BG})` }}
       />
       <div className="relative max-w-[1200px] mx-auto px-6 lg:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16 reveal">
           <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground mb-6">
             State-of-the-Art Diagnostics
           </h2>
@@ -280,12 +280,13 @@ function Diagnostics() {
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
-          {DIAGNOSTICS.map((d) => (
+          {DIAGNOSTICS.map((d, i) => (
             <div
               key={d.title}
-              className="glass-panel p-8 rounded-xl border-t-2 border-t-transparent hover:border-t-primary hover:shadow-xl transition-all duration-500 group"
+              style={{ animationDelay: `${i * 120}ms` }}
+              className="glass-panel p-8 rounded-xl border-t-2 border-t-transparent hover:border-t-primary hover:shadow-xl transition-all duration-500 group hover-lift reveal-scale"
             >
-              <Icon name={d.icon} className="!text-5xl text-primary mb-6 block" />
+              <Icon name={d.icon} className="!text-5xl text-primary mb-6 block transition-transform duration-500 group-hover:scale-110" />
               <h3 className="font-display text-xl font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
                 {d.title}
               </h3>
